@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.env*.local
+.vercel
+.claude/
+# Original source footage (111 MB) — the site serves the optimized copies in public/videos
+assets/
