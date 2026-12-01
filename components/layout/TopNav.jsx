@@ -12,18 +12,11 @@ import { useUI } from "./UIProvider";
 export default function TopNav() {
   const pathname = usePathname();
   const { openSearch, menuOpen, setMenuOpen } = useUI();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // The bar stays fixed and visible at all times; scrolling only deepens its background.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 240 && y > last + 2);
-      if (y < last - 2) setHidden(false);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -35,12 +28,7 @@ export default function TopNav() {
 
   return (
     <>
-      <motion.header
-        initial={false}
-        animate={{ y: hidden && !menuOpen ? "-130%" : "0%" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
-      >
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <nav
           aria-label="Primary"
           className={`mx-auto flex max-w-[1500px] items-center gap-2 rounded-[14px] border border-ivory/10 px-3 py-2.5 pl-4 text-ivory transition-colors duration-700 sm:px-4 sm:pl-5 ${
@@ -92,7 +80,7 @@ export default function TopNav() {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {menuOpen && (
