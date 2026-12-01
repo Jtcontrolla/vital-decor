@@ -69,7 +69,7 @@ function Overlay({ progress, state }) {
       {/* Intro copy */}
       <motion.div
         style={{ opacity: reduced ? 1 : introOpacity, y: reduced ? 0 : introY, filter: reduced ? "none" : introBlur }}
-        className="absolute inset-0 flex items-end pb-36 sm:pb-40 md:items-center md:pb-0"
+        className="absolute inset-0 flex items-end pb-36 sm:pb-40 md:items-start md:pb-0 md:pt-[max(170px,calc(50svh_-_200px))]"
       >
         <div className="container-site">
           <motion.p
@@ -80,7 +80,7 @@ function Overlay({ progress, state }) {
           >
             <span className="h-px w-10 bg-bronze-light" /> Luxury Interior Design · Washington, DC
           </motion.p>
-          <h1 className="h-display text-[clamp(44px,7.4vw,124px)] text-ivory">
+          <h1 className="h-display text-[clamp(44px,min(7.4vw,11vh),124px)] text-ivory">
             {["Spaces That Inspire.", "Living That"].map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
