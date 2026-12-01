@@ -19,7 +19,7 @@ export default function ServicesPage() {
         short
       />
 
-      <nav aria-label="Services" className="sticky top-[84px] z-20 border-b border-espresso/10 bg-ivory/90 backdrop-blur-xl">
+      <nav aria-label="Services" className="sticky top-0 z-20 border-b border-espresso/10 bg-ivory/90 backdrop-blur-xl">
         <ul className="container-site no-scrollbar flex gap-6 overflow-x-auto py-4">
           {SERVICES.map((s) => (
             <li key={s.slug} className="shrink-0">

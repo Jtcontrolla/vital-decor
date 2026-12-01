@@ -43,7 +43,7 @@ export default function ProjectsBrowser() {
 
   return (
     <div>
-      <div className="sticky top-[84px] z-20 -mx-5 border-b border-espresso/10 bg-ivory/90 px-5 py-4 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:mx-0 lg:rounded-2xl lg:border lg:px-5">
+      <div className="sticky top-3 z-20 -mx-5 border-b border-espresso/10 bg-ivory/90 px-5 py-4 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:mx-0 lg:rounded-2xl lg:border lg:px-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <div className="no-scrollbar flex gap-2 overflow-x-auto" role="group" aria-label="Filter by category">
             {PROJECT_CATEGORIES.map((c) => (
